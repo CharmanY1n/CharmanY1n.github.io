@@ -1,0 +1,16 @@
+<figure class="chart">
+  <div class="charttop"><figcaption>一张猫图的类别概率</figcaption>
+    <div class="switch" aria-label="选择标签类型" role="group" hidden>
+      <button type="button" data-mode="hard" aria-pressed="false">硬标签</button>
+      <button type="button" data-mode="soft" aria-pressed="true">软标签</button>
+    </div>
+  </div>
+  <div class="bars" aria-live="polite" aria-atomic="true">
+    {% assign names = '猫,狗,狐狸,汽车' | split: ',' %}
+    {% assign values = '90,7,2,1' | split: ',' %}
+    {% for name in names %}{% assign i = forloop.index0 %}
+    <div class="barrow"><span>{{ name }}</span><span class="track"><i data-soft="{{ values[i] }}" data-hard="{% if forloop.first %}100{% else %}0{% endif %}" style="--value:{{ values[i] }}%"></i></span><b>{{ values[i] }}%</b></div>
+    {% endfor %}
+  </div>
+  <p class="chartnote">软标签示例 · 预测概率最高的是猫，其他类别也保留了信号。</p>
+</figure>

@@ -4,6 +4,9 @@ title: "蒸馏演进"
 date: 2026-11-03 11:13:00 +0800
 categories: [AI, Agent, RSI]
 math: true
+topic: "知识蒸馏"
+description: "学生和老师一样大，为什么学生还能超过老师？从软标签和自蒸馏读起，再看 Agent 能从自己的历史轨迹里学到什么。"
+cover: soft-labels
 ---
 
 

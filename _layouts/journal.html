@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/journal.css' | relative_url }}">
+  <script defer src="{{ '/assets/journal.js' | relative_url }}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="mast wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">尹虓然<span>技术笔记</span></a>
+    <nav aria-label="网站导航"><a href="{{ '/' | relative_url }}">文章</a><a href="https://github.com/CharmanY1n">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="wrap foot"><span>尹虓然 · CharmanY1n</span><a href="{{ '/feed.xml' | relative_url }}">RSS 订阅 ↗</a></footer>
+</body>
+</html>

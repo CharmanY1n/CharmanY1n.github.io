@@ -1,21 +1,17 @@
 ---
-layout: default
+layout: journal
 ---
-<article class="post h-entry" itemscope itemtype="https://schema.org/BlogPosting">
-  <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    <p class="post-meta">
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {{ page.date | date: "%Y 年 %m 月 %d 日" }}
-      </time>
-    </p>
+<article class="wrap paper">
+  <header class="paperhead">
+    <a class="back" href="{{ '/' | relative_url }}">← 全部笔记</a>
+    <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time><span>{{ page.topic | default: '研究笔记' }}</span></div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="subtitle">{{ page.description | escape }}</p>{% endif %}
   </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
-    {{ content }}
+  <div class="reading">
+    <aside class="toc" hidden><details><summary>本文目录</summary><nav aria-label="本文目录"></nav></details></aside>
+    <div class="prose" itemprop="articleBody">{{ content }}</div>
   </div>
+  <div class="endnav"><a href="{{ '/' | relative_url }}">← 全部笔记</a><a href="#top">回到顶部 ↑</a></div>
 </article>
-
-{% if page.math %}
-  {% include mathjax.html %}
-{% endif %}
+{% if page.math %}{% include mathjax.html %}{% endif %}

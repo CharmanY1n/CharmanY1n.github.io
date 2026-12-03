@@ -1,6 +1,4 @@
 ---
-layout: home
-title: 首页
+layout: notebook
+title: 技术笔记
 ---
-
-关注 AI、Agent 与递归自我改进，记录阅读、思考与实验。

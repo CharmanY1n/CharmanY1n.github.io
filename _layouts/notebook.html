@@ -1,0 +1,29 @@
+---
+layout: journal
+---
+{% assign latest = site.posts | first %}
+{% if latest %}
+<div class="wrap front">
+  <article class="feature{% unless latest.cover == 'soft-labels' %} feature-text{% endunless %}">
+    <div class="lead">
+      <p class="meta"><time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%Y.%m.%d" }}</time><span>{{ latest.topic | default: '研究笔记' }}</span></p>
+      <h1><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h1>
+      <p class="dek">{{ latest.description | escape }}</p>
+      <a class="read" href="{{ latest.url | relative_url }}">阅读全文 <span aria-hidden="true">→</span></a>
+    </div>
+    {% if latest.cover == 'soft-labels' %}{% include soft-labels.html %}{% endif %}
+  </article>
+  {% if site.posts.size > 1 %}
+  <section class="archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">往期笔记</h2>
+    {% for post in site.posts offset:1 %}
+    <article class="entry">
+      <div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time><span>{{ post.topic | default: '研究笔记' }}</span></div>
+      <div><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | escape }}</p></div>
+      <a class="arrow" href="{{ post.url | relative_url }}" aria-label="阅读《{{ post.title | escape }}》">↗</a>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endif %}

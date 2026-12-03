@@ -4,6 +4,8 @@ title: "RSI 与深度学习"
 date: 2026-10-29 21:50:00 +0800
 categories: [AI, Agent, RSI]
 math: true
+topic: "Agent 自我改进"
+description: "如果让一个 Agent 一轮轮修改自己的 Skill，它该改哪里、听谁的反馈，又怎样保住已经学会的能力？用深度学习里的方法逐个拆开来看。"
 ---
 
 RSI = Recursive Self\-Improvement
